@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
+import { createSessionToken, sessionCookieOptions } from "@/lib/auth/session";
+import { CUSTOMER_SESSION_COOKIE } from "@/lib/auth/types";
 import { needsSetup, registerCustomer } from "@/lib/auth/store";
 import { getOrCreateCustomerAccount } from "@/lib/customer/store";
 import { resolveReferrer } from "@/lib/referral";
@@ -38,9 +39,10 @@ export async function POST(request: Request) {
       role: user.role,
       email: user.email,
       name: user.name,
+      space: "customer",
     });
     const cookieStore = await cookies();
-    cookieStore.set(SESSION_COOKIE, token, sessionCookieOptions(undefined, request));
+    cookieStore.set(CUSTOMER_SESSION_COOKIE, token, sessionCookieOptions(undefined, request));
 
     return NextResponse.json({ ok: true, user, referredBy: referrer?.name ?? null });
   } catch (error) {

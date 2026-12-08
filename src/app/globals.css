@@ -120,6 +120,28 @@ body {
   scrollbar-color: #333c50 transparent;
 }
 
+/* Kayden Chiew public pages (customer login, privacy). Scoped so the rest of the app keeps its theme. */
+.kc-public {
+  --background: #05070b;
+  --surface: #0c1018;
+  --surface-2: #10151f;
+  --foreground: #eef2f6;
+  --muted: #7a8696;
+  --card: #0c1018;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent: #5be7d4;
+  --accent-muted: #2fb8a6;
+  --accent-foreground: #05070b;
+  --brand-teal: #5be7d4;
+  --ring: rgba(91, 231, 212, 0.55);
+  color: var(--foreground);
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(91, 231, 212, 0.08), transparent 60%),
+    radial-gradient(700px 380px at -10% 30%, rgba(139, 147, 255, 0.07), transparent 60%),
+    var(--background);
+}
+
 /* Plain app canvas (no ambient glow / noise) */
 .premium-canvas {
   position: relative;

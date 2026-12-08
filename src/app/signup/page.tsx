@@ -147,7 +147,7 @@ function SignupForm() {
 
         <p className="mt-6 text-center text-sm text-muted">
           {t("account.haveAccount")}{" "}
-          <Link href="/login" className="text-accent hover:underline">
+          <Link href="/customer/login" className="text-accent hover:underline">
             {t("account.signInLink")}
           </Link>
         </p>
