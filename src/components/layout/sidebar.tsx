@@ -18,12 +18,14 @@ import {
   LogOut,
   NotebookPen,
   Radar,
+  Users,
   Settings,
   Share2,
   Sparkles,
   Wallet,
   Coins,
   TrendingUp,
+  Receipt,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -52,6 +54,8 @@ const navSections: NavSection[] = [
       { href: "/dashboard", labelKey: "nav.overview", icon: LayoutDashboard },
       { href: "/dashboard/ops-floor", labelKey: "nav.opsFloor", icon: Building2 },
       { href: "/dashboard/solana-bot", labelKey: "nav.solanaBot", icon: Radar },
+      { href: "/dashboard/team-office", labelKey: "nav.teamOffice", icon: Users },
+      { href: "/dashboard/expenses", labelKey: "nav.expenses", icon: Receipt },
       { href: "/dashboard/knowledge", labelKey: "nav.knowledge", icon: BookOpen },
       { href: "/dashboard/todos", labelKey: "nav.todos", icon: CheckSquare },
       { href: "/dashboard/my-assistant", labelKey: "nav.myAssistant", icon: NotebookPen },
@@ -125,7 +129,7 @@ export function Sidebar({ compact = false }: { compact?: boolean }) {
       if (expectedTab) return tab === expectedTab;
       return tab !== "receipts";
     }
-    return pathname === path || (path !== "/dashboard" && pathname.startsWith(path));
+    return pathname === path || (path !== "/dashboard" && pathname.startsWith(`${path}/`));
   }
 
   return (

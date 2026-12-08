@@ -36,6 +36,8 @@
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@nktkas/hyperliquid": "^0.33.3",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.8",
     "clsx": "^2.1.1",
@@ -55,6 +57,7 @@
     "sharp": "^0.34.5",
     "tailwind-merge": "^3.3.0",
     "three": "0.160.0",
+    "three-stdlib": "^2.36.1",
     "undici": "^8.3.0",
     "viem": "^2.56.5",
     "word-extractor": "^1.0.4",

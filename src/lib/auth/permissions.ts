@@ -4,6 +4,8 @@ import type { AuthModule, UserRole } from "@/lib/auth/types";
 export const PATH_MODULE: Array<{ prefix: string; module: AuthModule }> = [
   { prefix: "/dashboard/ops-floor", module: "ops" },
   { prefix: "/dashboard/solana-bot", module: "solana" },
+  { prefix: "/dashboard/team-office", module: "teamOffice" },
+  { prefix: "/dashboard/expenses", module: "expenses" },
   { prefix: "/dashboard/account", module: "account" },
   { prefix: "/dashboard/settings", module: "settings" },
   { prefix: "/dashboard/team", module: "team" },
@@ -49,6 +51,8 @@ const ALL_MODULES: AuthModule[] = [
   "ops",
   "knowledge",
   "solana",
+  "teamOffice",
+  "expenses",
 ];
 
 const ROLE_MODULES: Record<UserRole, AuthModule[]> = {
@@ -107,6 +111,8 @@ export const NAV_MODULE: Record<string, AuthModule> = {
   "/dashboard/settings": "settings",
   "/dashboard/ops-floor": "ops",
   "/dashboard/solana-bot": "solana",
+  "/dashboard/team-office": "teamOffice",
+  "/dashboard/expenses": "expenses",
   "/dashboard/knowledge": "knowledge",
 };
 
