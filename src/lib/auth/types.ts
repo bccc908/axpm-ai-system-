@@ -19,7 +19,9 @@ export type AuthModule =
   | "account"
   | "ops"
   | "knowledge"
-  | "solana";
+  | "solana"
+  | "teamOffice"
+  | "expenses";
 
 export interface AuthUser {
   id: string;
