@@ -1,0 +1,108 @@
+/* Opt-in Desk look chrome only. Default theme adds none of these classes. */
+
+.office-desk-hud {
+  background:
+    radial-gradient(1200px 420px at 10% -10%, rgba(8, 159, 172, 0.14), transparent 60%),
+    radial-gradient(900px 380px at 100% 0%, rgba(255, 106, 50, 0.12), transparent 55%),
+    #0b1018;
+}
+
+.office-desk-hud [data-hud-chrome="true"] {
+  border-color: rgba(8, 159, 172, 0.55) !important;
+  background: rgba(10, 16, 28, 0.92);
+  box-shadow: 0 0 0 1px rgba(255, 106, 50, 0.12), 0 0 16px rgba(8, 159, 172, 0.08);
+}
+
+.office-desk-hud-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  border: 1px solid rgba(8, 159, 172, 0.65);
+  background: rgba(8, 12, 20, 0.96);
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px rgba(255, 106, 50, 0.2), 0 0 18px rgba(8, 159, 172, 0.16);
+  color: #e8eef7;
+}
+
+.office-desk-hud-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff6a32;
+}
+
+.office-desk-hud-meta {
+  margin: 0.15rem 0 0;
+  font-size: 12px;
+  color: #9eb3c9;
+}
+
+.office-desk-hud-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin: 0;
+}
+
+.office-desk-hud-metrics div {
+  min-width: 4.5rem;
+}
+
+.office-desk-hud-metrics dt {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #089fac;
+}
+
+.office-desk-hud-metrics dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  color: #f4f7fb;
+}
+
+.office-desk-hud-handoff {
+  margin: 0;
+  font-size: 12px;
+  color: #f4f7fb;
+}
+
+.office-desk-hud-handoff span {
+  display: block;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff6a32;
+}
+
+@keyframes office-desk-hud-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(255, 106, 50, 0.2), 0 0 14px rgba(8, 159, 172, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(8, 159, 172, 0.55), 0 0 22px rgba(255, 106, 50, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .office-desk-hud .office-desk-hud-pulse {
+    animation: office-desk-hud-glow 2.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-desk-hud .office-desk-hud-strip,
+  .office-desk-hud [data-hud-chrome="true"],
+  .office-desk-hud .office-desk-hud-pulse {
+    animation: none !important;
+  }
+}
