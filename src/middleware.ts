@@ -1,12 +1,30 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  CUSTOMER_LOGIN_PATH,
+  STAFF_LOGIN_PATH,
+  homePathForSpace,
+  loginPathForSpace,
+  loginSpaceForPath,
+  loginSpaceForRole,
+  pickLoginSession,
+} from "@/lib/auth/login-space";
+import { readLoginSessions } from "@/lib/auth/login-sessions";
 import { roleCanAccessPath } from "@/lib/auth/permissions";
-import { verifySessionToken, SESSION_COOKIE, publicRequestOrigin } from "@/lib/auth/session";
+import { publicRequestOrigin } from "@/lib/auth/session";
 
-const PUBLIC_PAGE_PREFIXES = ["/login", "/signup", "/register", "/widget"];
+const PUBLIC_PAGE_PREFIXES = [
+  STAFF_LOGIN_PATH,
+  CUSTOMER_LOGIN_PATH,
+  "/privacy",
+  "/signup",
+  "/register",
+  "/widget",
+];
 
 const PUBLIC_API_PREFIXES = [
   "/api/auth/login",
+  "/api/auth/customer-login",
   "/api/auth/logout",
   "/api/auth/setup",
   "/api/auth/signup",
@@ -51,6 +69,12 @@ function isCronApi(pathname: string) {
   );
 }
 
+function continueWithPath(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set("x-kc-pathname", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -64,13 +88,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  const sessions = await readLoginSessions((name) => request.cookies.get(name)?.value);
+
   if (isPublicPage(pathname)) {
-    if (pathname === "/login") {
-      const token = request.cookies.get(SESSION_COOKIE)?.value;
-      const session = await verifySessionToken(token);
-      if (session) {
-        return NextResponse.redirect(new URL("/dashboard", publicRequestOrigin(request)));
-      }
+    if (pathname === STAFF_LOGIN_PATH && sessions.staff) {
+      return NextResponse.redirect(new URL(homePathForSpace("staff"), publicRequestOrigin(request)));
+    }
+    if (pathname === CUSTOMER_LOGIN_PATH && sessions.customer) {
+      return NextResponse.redirect(new URL(homePathForSpace("customer"), publicRequestOrigin(request)));
     }
     return NextResponse.next();
   }
@@ -79,14 +104,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
-  const session = await verifySessionToken(token);
+  const session = pickLoginSession(pathname, sessions.staff, sessions.customer);
 
   if (!session) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const loginUrl = new URL("/login", publicRequestOrigin(request));
+    const loginUrl = new URL(loginPathForSpace(loginSpaceForPath(pathname)), publicRequestOrigin(request));
     if (pathname.startsWith("/dashboard")) {
       loginUrl.searchParams.set("next", pathname);
     }
@@ -94,12 +118,21 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/dashboard") && !roleCanAccessPath(session.role, pathname)) {
-    return NextResponse.redirect(new URL("/dashboard", publicRequestOrigin(request)));
+    return NextResponse.redirect(
+      new URL(homePathForSpace(loginSpaceForRole(session.role)), publicRequestOrigin(request)),
+    );
   }
 
-  return NextResponse.next();
+  return continueWithPath(request);
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/:path*", "/login", "/signup"],
+  matcher: [
+    "/dashboard/:path*",
+    "/api/:path*",
+    "/login",
+    "/customer/login",
+    "/privacy",
+    "/signup",
+  ],
 };

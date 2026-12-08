@@ -1,6 +1,6 @@
 import type { SessionPayload } from "@/lib/auth/types";
 
-export { SESSION_COOKIE } from "@/lib/auth/types";
+export { CUSTOMER_SESSION_COOKIE, SESSION_COOKIE } from "@/lib/auth/types";
 
 const SESSION_DAYS = 14;
 

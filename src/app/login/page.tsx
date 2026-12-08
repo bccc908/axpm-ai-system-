@@ -197,9 +197,15 @@ function LoginForm() {
 
           {!setupRequired ? (
             <p className="mt-8 border-t border-card-border pt-5 text-xs leading-5 text-muted">
-              {t("auth.customerNote")}
-              <a href="/signup" className="mt-1 block font-medium text-brand-teal hover:underline">
+              {t("auth.customerNote")}{" "}
+              <a href="/customer/login" className="font-medium text-brand-teal hover:underline">
                 {t("auth.customerLink")}
+              </a>
+              <a href="/signup" className="mt-1 block font-medium text-brand-teal hover:underline">
+                {t("auth.signupLink")}
+              </a>
+              <a href="/privacy" className="mt-1 block font-medium text-brand-teal hover:underline">
+                {t("auth.privacyLink")}
               </a>
             </p>
           ) : null}
